@@ -6,6 +6,10 @@ Este repositório contém utilitários e serviços para transcrição, diarizaç
 
 ![Diagrama sequencial](sequence.png)
 
+## Exemplo
+
+![Exemplo](exemplo.png)
+
 ## Documentação dos serviços
 
 - `ollama-server/README.md`
