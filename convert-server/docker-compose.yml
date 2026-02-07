@@ -1,0 +1,10 @@
+services:
+  convert-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8003:8000"
+    volumes:
+      - ./reference.docx:/app/reference.docx:ro
+    restart: unless-stopped

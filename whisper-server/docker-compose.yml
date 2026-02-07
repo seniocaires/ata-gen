@@ -1,0 +1,16 @@
+services:
+  whisperx-api-gpu:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - HF_TOKEN=${HF_TOKEN:-}
+      - NVIDIA_VISIBLE_DEVICES=all
+      - TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
+      - DIARIZE_MODEL=${DIARIZE_MODEL:-pyannote/speaker-diarization-community-1}
+      - DEFAULT_LANGUAGE=${DEFAULT_LANGUAGE:-pt}
+    runtime: nvidia
