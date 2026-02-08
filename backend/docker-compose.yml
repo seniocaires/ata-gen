@@ -1,0 +1,65 @@
+services:
+  api:
+    build: .
+    container_name: ata-gen-api
+    env_file: .env
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./tmp:/app/tmp
+
+  consumer-validando:
+    build: .
+    container_name: ata-gen-consumer-validando
+    env_file: .env
+    command: ["node", "workers/validando.js"]
+    volumes:
+      - ./tmp:/app/tmp
+
+  consumer-extraindo-audio:
+    build: .
+    container_name: ata-gen-consumer-extraindo-audio
+    env_file: .env
+    command: ["node", "workers/extraindo-audio.js"]
+    volumes:
+      - ./tmp:/app/tmp
+
+  consumer-diarizando:
+    build: .
+    container_name: ata-gen-consumer-diarizando
+    env_file: .env
+    command: ["node", "workers/diarizando.js"]
+    volumes:
+      - ./tmp:/app/tmp
+
+  consumer-gerando-atas:
+    build: .
+    container_name: ata-gen-consumer-gerando-atas
+    env_file: .env
+    command: ["node", "workers/gerando-atas.js"]
+    volumes:
+      - ./tmp:/app/tmp
+
+  consumer-gerando-docx:
+    build: .
+    container_name: ata-gen-consumer-gerando-docx
+    env_file: .env
+    command: ["node", "workers/gerando-docx.js"]
+    volumes:
+      - ./tmp:/app/tmp
+
+  consumer-pronto:
+    build: .
+    container_name: ata-gen-consumer-pronto
+    env_file: .env
+    command: ["node", "workers/pronto.js"]
+    volumes:
+      - ./tmp:/app/tmp
+
+  consumer-erro:
+    build: .
+    container_name: ata-gen-consumer-erro
+    env_file: .env
+    command: ["node", "workers/erro.js"]
+    volumes:
+      - ./tmp:/app/tmp

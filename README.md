@@ -2,9 +2,13 @@
 
 Este repositório contém utilitários e serviços para transcrição, diarização e geração de atas.
 
-## Sequência
+## Sequência (scripts)
 
 ![Diagrama sequencial](sequence.png)
+
+## Arquitetura (API/Frontend)
+
+![Diagrama de arquitetura API/Frontend](diagrams/architecture-api-frontend.png)
 
 ## Exemplo
 
